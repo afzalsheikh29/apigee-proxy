@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-GetAllWorkflows">
+  <DisplayName>SIR-GetAllWorkflows</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <IntegrationName>hcm-bpm-integration</IntegrationName>
+  <ApiTrigger>api_trigger/hcm-bpm-integration_update_task</ApiTrigger>
+  <Parameters>
+    <Parameter name="assignment" type="string" ref="request.queryparam.assignment"/>
+    <Parameter name="limit" type="integer" ref="request.queryparam.limit">30</Parameter>
+    <Parameter name="offset" type="integer" ref="request.queryparam.offset">0</Parameter>
+    <Parameter name="orderBy" type="string" ref="request.queryparam.orderBy"/>
+    <Parameter name="identificationKey" type="string" ref="request.queryparam.identificationKey"/>
+    <Parameter name="expand" type="string" ref="request.queryparam.expand"/>
+    <Parameter name="status1" type="string" ref="request.queryparam.status1"/>
+    <Parameter name="status2" type="string" ref="request.queryparam.status2"/>
+  </Parameters>
+</SetIntegrationRequest>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<IntegrationEndpoint name="default">
+  <AsyncExecution>false</AsyncExecution>
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>AM-Remove-PathSuffix</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <FaultRules>
+    <FaultRule name="absence_fault">
+      <Step>
+        <Name>JS_HandleAbsenceError</Name>
+      </Step>
+      <Condition>(response.status.code = 400) AND (pathSuffix = "AbsenceApi")</Condition>
+    </FaultRule>
+  </FaultRules>
+</IntegrationEndpoint>

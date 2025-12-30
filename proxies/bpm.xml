@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="bpm">
+  <Description/>
+  <FaultRules/>
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>FC-AuthenticateViaAPIKey</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response>
+      <Step>
+        <Name>FC-ComposeSuccessfulResponse</Name>
+        <Condition>!(proxy.pathsuffix MatchesPath "/tasks/*/attachments/*/stream"</Condition>
+      </Step>
+      <Step>
+        <Name>JS-GetResponseHeaders</Name>
+        <Condition>!(proxy.pathsuffix MatchesPath "/tasks/*/attachments/*/stream"</Condition>
+      </Step>
+    </Response>
+  </PostFlow>
+  <Flows>
+    <Flow name="getAllWorkflows">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>AM-AssignDefaultValues</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetAllWorkflows</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="getWorkflowByTaskId">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-ExtractRequestParams</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetWorkflowByTaskId</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="comments">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>RF-Raise-BadRequest</Name>
+          <Condition>(request.content is null) or (request.content = "")</Condition>
+        </Step>
+        <Step>
+          <Name>EV-ExtractRequestParams</Name>
+        </Step>
+        <Step>
+          <Name>SIR-AddCommentsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*/comments") and (request.verb = "POST")</Condition>
+    </Flow>
+    <Flow name="ApproveRejectWorkflow">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-ExtractRequestParams</Name>
+        </Step>
+        <Step>
+          <Name>SIR-ApproveRejectWorkflowRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*") and (request.verb = "PUT")</Condition>
+    </Flow>
+    <Flow name="getAttachments">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-GetParamsTaskDetails</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetTaskDetailsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*/attachments") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="getPayload">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-GetParamsTaskDetails</Name>
+        </Step>
+        <Step>
+          <Name>AM-SetConditionalFlownamePayload</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetTaskDetailsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*/payload") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="getHistory">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-GetParamsTaskDetails</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetTaskDetailsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*/history") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="getComments">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-GetParamsTaskDetails</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetTaskDetailsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*/comments") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="getFormLink">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-GetParamsTaskDetails</Name>
+        </Step>
+        <Step>
+          <Name>AM-SetConditionalFlownameForm</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetTaskDetailsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*/form") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="getStreamPdf">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-ExtractTaskIdFromStream</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/tasks/*/attachments/*/stream") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="unknown">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>RF-Raise-NotFound-Error</Name>
+        </Step>
+      </Request>
+      <Response/>
+    </Flow>
+  </Flows>
+  <HTTPProxyConnection>
+    <BasePath>/v1/bpm</BasePath>
+    <Properties/>
+    <VirtualHost>default</VirtualHost>
+  </HTTPProxyConnection>
+  <RouteRule name="oracle-bpm">
+    <Condition>(proxy.pathsuffix MatchesPath "/tasks/*/attachments/*/stream") and (request.verb = "GET")</Condition>
+    <TargetEndpoint>oracle-fusion</TargetEndpoint>
+  </RouteRule>
+  <RouteRule name="default">
+    <IntegrationEndpoint>default</IntegrationEndpoint>
+  </RouteRule>
+</ProxyEndpoint>

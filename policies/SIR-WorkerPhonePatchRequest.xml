@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-WorkerPhonePatchRequest">
+  <DisplayName>SIR-WorkerPhonePatchRequest</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <!-- IntegrationName>biostar-attendance-integration</IntegrationName -->
+  <!-- ApiTrigger>api_trigger/biostar-attendance-integration_get_records</ApiTrigger -->
+  <IntegrationName>hcm-workers-integration</IntegrationName>
+  <Parameters>
+    <Parameter name="workRelationshipId" type="string" ref="workRelationshipId"/>
+    <Parameter name="phoneId" type="string" ref="phoneId"/>
+    <Parameter name="payload" type="json" ref="request.content"/>
+  </Parameters>
+  <ApiTrigger>api_trigger/hcm-workers-integration_work_relationship</ApiTrigger>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</SetIntegrationRequest>

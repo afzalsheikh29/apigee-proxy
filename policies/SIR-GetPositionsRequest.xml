@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-GetPositionsRequest">
+  <DisplayName>SIR-GetPositionsRequest</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <!-- IntegrationName>biostar-attendance-integration</IntegrationName -->
+  <!-- ApiTrigger>api_trigger/biostar-attendance-integration_get_records</ApiTrigger -->
+  <IntegrationName>hcm-workers-integration</IntegrationName>
+  <Parameters>
+    <Parameter name="acceptLanguage" type="string" ref="request.header.Accept-Language">ar</Parameter>
+    <Parameter name="filterQuery" type="string" ref="request.queryparam.q"/>
+  </Parameters>
+  <ApiTrigger>api_trigger/hcm-workers-integration_position</ApiTrigger>
+</SetIntegrationRequest>

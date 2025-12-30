@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="AM-SetConditionalFlownamePayload">
+  <DisplayName>AM-SetConditionalFlownamePayload</DisplayName>
+  <Properties/>
+  <AssignVariable>
+    <Name>conditional.flow.name</Name>
+    <Value>payload</Value>
+  </AssignVariable>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>

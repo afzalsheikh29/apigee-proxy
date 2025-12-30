@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-GetWorkersRequest">
+  <DisplayName>SIR-GetWorkersRequest</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <!-- IntegrationName>biostar-attendance-integration</IntegrationName -->
+  <!-- ApiTrigger>api_trigger/biostar-attendance-integration_get_records</ApiTrigger -->
+  <IntegrationName>hcm-workers-integration</IntegrationName>
+  <Parameters>
+    <Parameter name="offset" type="integer" ref="request.queryparam.offset">0</Parameter>
+    <Parameter name="limit" type="integer" ref="request.queryparam.limit">25</Parameter>
+    <!-- Setting default values that can be used in application integration -->
+    <Parameter name="expand" type="string" ref="request.queryparam.expand"/>
+    <Parameter name="filterQuery" type="string" ref="request.queryparam.q1"/>
+    <Parameter name="fields" type="string" ref="request.queryparam.fields"/>
+    <Parameter name="onlyData" type="string" ref="request.queryparam.onlyData"/>
+  </Parameters>
+  <ApiTrigger>api_trigger/hcm-workers-integration_get</ApiTrigger>
+</SetIntegrationRequest>

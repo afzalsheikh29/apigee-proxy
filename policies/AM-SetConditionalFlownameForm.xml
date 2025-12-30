@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="AM-SetConditionalFlownameForm">
+  <DisplayName>AM-SetConditionalFlownameForm</DisplayName>
+  <Properties/>
+  <AssignVariable>
+    <Name>conditional.flow.name</Name>
+    <Value>form</Value>
+  </AssignVariable>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>

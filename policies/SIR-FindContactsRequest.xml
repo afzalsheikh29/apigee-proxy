@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-FindContactsRequest">
+  <DisplayName>SIR-FindContactsRequest</DisplayName>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <IntegrationName>hcm-workers-integration</IntegrationName>
+  <ApiTrigger>api_trigger/hcm-workers-integration_find_contacts</ApiTrigger>
+  <Parameters>
+    <Parameter name="finder" type="string" ref="request.queryparam.finder"/>
+    <Parameter name="expand" type="string" ref="request.queryparam.expand"/>
+    <Parameter name="fields" type="string" ref="request.queryparam.fields"/>
+  </Parameters>
+</SetIntegrationRequest>

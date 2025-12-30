@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-GetAbsenceRequest">
+  <DisplayName>SIR-GetAbsenceRequest</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <IntegrationName>hcm-workers-integration</IntegrationName>
+  <ApiTrigger>api_trigger/hcm-workers-integration_absence</ApiTrigger>
+  <Parameters>
+    <Parameter name="filterQuery" type="string" ref="request.queryparam.q1"/>
+    <Parameter name="filterQuery2" type="string" ref="request.queryparam.q2"/>
+    <Parameter name="fields" type="string" ref="request.queryparam.fields"/>
+  </Parameters>
+</SetIntegrationRequest>

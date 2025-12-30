@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables continueOnError="false" enabled="true" name="EV-ExtractRequestParams">
+  <DisplayName>EV-ExtractRequestParams</DisplayName>
+  <Properties/>
+  <URIPath>
+    <Pattern ignoreCase="true">/tasks/{taskId}/comments</Pattern>
+  </URIPath>
+  <URIPath>
+    <Pattern ignoreCase="true">/tasks/{taskId}</Pattern>
+  </URIPath>
+  <URIPath>
+    <Pattern ignoreCase="true">/workers/{workRelationshipId}/child/workRelationships</Pattern>
+  </URIPath>
+  <URIPath>
+    <Pattern ignoreCase="true">/workers/{workRelationshipId}/child/phones/{phoneId}</Pattern>
+  </URIPath>
+  <URIPath>
+    <Pattern ignoreCase="true">/workers/{workRelationshipId}/child/workRelationships/{childAssignmentId}/child/assignments</Pattern>
+  </URIPath>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <Source clearPayload="false">request</Source>
+</ExtractVariables>

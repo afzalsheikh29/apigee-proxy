@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="AM-AssignDefaultValues">
+  <DisplayName>AM-AssignDefaultValues</DisplayName>
+  <Properties/>
+  <AssignVariable>
+    <Name>request.queryparam.expand</Name>
+    <Value/>
+    <Ref>request.queryparam.expand</Ref>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.queryparam.q1</Name>
+    <Value/>
+    <Ref>request.queryparam.q.1</Ref>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.queryparam.q2</Name>
+    <Value/>
+    <Ref>request.queryparam.q.2</Ref>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.queryparam.fields</Name>
+    <Value/>
+    <Ref>request.queryparam.fields</Ref>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.queryparam.onlyData</Name>
+    <Value/>
+    <Ref>request.queryparam.onlyData</Ref>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.queryparam.orderBy</Name>
+    <Value/>
+    <Ref>request.queryparam.orderBy</Ref>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.queryparam.identificationKey</Name>
+    <Value/>
+    <Ref>request.queryparam.identificationKey</Ref>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.queryparam.status1</Name>
+    <Value/>
+    <Ref>request.queryparam.status.1</Ref>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.queryparam.status2</Name>
+    <Value/>
+    <Ref>request.queryparam.status.2</Ref>
+  </AssignVariable>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>

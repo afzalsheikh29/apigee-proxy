@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-AbsenceTypeBalanceRequest">
+  <DisplayName>SIR-AbsenceTypeBalanceRequest</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <IntegrationName>hcm-workers-integration</IntegrationName>
+  <ApiTrigger>api_trigger/hcm-workers-integration_absence_type_balance</ApiTrigger>
+  <Parameters>
+    <Parameter name="payload" type="json" ref="request.content"/>
+    <Parameter name="AbsenceContentType" type="string" ref="request.header.content-type"/>
+  </Parameters>
+</SetIntegrationRequest>

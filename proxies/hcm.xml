@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="hcm">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>FC-AuthenticateViaAPIKey</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <Flows>
+    <Flow name="workers">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>AM-AssignDefaultValues</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetWorkersRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix ~~ "/workers(/?)$") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="workRelationships">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-ExtractRequestParams</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetWorkRelationshipsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/workers/*/child/workRelationships") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="workerPhonePatch">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>RF-Raise-BadRequest</Name>
+          <Condition>(request.content is null) or (request.content = "")</Condition>
+        </Step>
+        <Step>
+          <Name>EV-ExtractRequestParams</Name>
+        </Step>
+        <Step>
+          <Name>SIR-WorkerPhonePatchRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/workers/*/child/phones/*") and (request.verb = "PATCH")</Condition>
+    </Flow>
+    <Flow name="positions">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>SIR-GetPositionsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/positions") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="childAssignments">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-ExtractRequestParams</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetWorkerChildAssignmentRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/workers/*/child/workRelationships/*/child/assignments") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="absence">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>AM_SetAbsencePathSuffix</Name>
+        </Step>
+        <Step>
+          <Name>AM-AssignDefaultValues</Name>
+        </Step>
+        <Step>
+          <Name>SIR-AbsenceRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/absence") and (request.verb = "POST")</Condition>
+    </Flow>
+    <Flow name="getAbsence">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>AM-AssignDefaultValues</Name>
+        </Step>
+        <Step>
+          <Name>SIR-GetAbsenceRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/absence") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="PayrollRelationship">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>SIR-GetPayrollRelationshipRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/payrollRelationships") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="PayrollDefinitions">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>SIR-GetPayrollDefinitionsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/payrollDefinitionsLOV") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="documentRecords">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>SIR-GetDocumentRecordsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/documentRecords") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="absenceTypeBalance">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>AM_SetAbsencePathSuffix</Name>
+        </Step>
+        <Step>
+          <Name>SIR-AbsenceTypeBalanceRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/absenceTypeBalance") and (request.verb = "POST")</Condition>
+    </Flow>
+    <Flow name="absenceTypesLOV">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>SIR-GetAbsenceTypesLOV</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/absenceTypesLOV") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="contacts">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>SIR-FindContactsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/findContacts") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="eligiblePlansLOV">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>SIR-GetEligiblePlansLOVRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/eligiblePlansLOV") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="absenceDailyDetailsBreakdown">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>AM_SetAbsencePathSuffix</Name>
+        </Step>
+        <Step>
+          <Name>SIR-AbsenceDailyDetailsRequest</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/absenceDailyDetailsBreakdown") and (request.verb = "POST")</Condition>
+    </Flow>
+    <Flow name="Withdraw-Absence">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>EV-HCM-AbsenceID</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/hcmRestApi/resources/11.13.18.05/absences/{absenceID}") and (request.verb = "PATCH")</Condition>
+    </Flow>
+    <Flow name="unknown">
+      <Description/>
+      <Request>
+        <Step>
+          <Name>RF-Raise-NotFound-Error</Name>
+        </Step>
+      </Request>
+      <Response/>
+    </Flow>
+  </Flows>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response>
+      <Step>
+        <Name>FC-ComposeSuccessfulResponse</Name>
+      </Step>
+    </Response>
+  </PostFlow>
+  <HTTPProxyConnection>
+    <BasePath>/v1/hcm</BasePath>
+  </HTTPProxyConnection>
+  <RouteRule name="direct-oracle-withdrawal">
+    <TargetEndpoint>oracle-fusion</TargetEndpoint>
+    <Condition>(proxy.pathsuffix ~~ ".*absences.*") and (request.verb = "PATCH")</Condition>
+  </RouteRule>
+  <RouteRule name="default">
+    <IntegrationEndpoint>default</IntegrationEndpoint>
+  </RouteRule>
+</ProxyEndpoint>

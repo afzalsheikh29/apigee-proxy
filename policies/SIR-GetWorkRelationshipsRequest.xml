@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-GetWorkRelationshipsRequest">
+  <DisplayName>SIR-GetWorkRelationshipsRequest</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <!-- IntegrationName>biostar-attendance-integration</IntegrationName -->
+  <!-- ApiTrigger>api_trigger/biostar-attendance-integration_get_records</ApiTrigger -->
+  <IntegrationName>hcm-workers-integration</IntegrationName>
+  <Parameters>
+    <Parameter name="offset" type="integer" ref="request.queryparam.offset">0</Parameter>
+    <Parameter name="limit" type="integer" ref="request.queryparam.limit">25</Parameter>
+    <!-- Setting default values that can be used in application integration -->
+    <Parameter name="workRelationshipId" type="string" ref="workRelationshipId"/>
+  </Parameters>
+  <ApiTrigger>api_trigger/hcm-workers-integration_work_relationship</ApiTrigger>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</SetIntegrationRequest>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-AddCommentsRequest">
+  <DisplayName>SIR-AddCommentsRequest</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <IntegrationName>hcm-bpm-integration</IntegrationName>
+  <ApiTrigger>api_trigger/hcm-bpm-integration_update_task</ApiTrigger>
+  <Parameters>
+    <Parameter name="taskId" type="string" ref="taskId"/>
+    <Parameter name="payload" type="json" ref="request.content"/>
+    <Parameter name="commentsFlag" type="boolean">true</Parameter>
+  </Parameters>
+</SetIntegrationRequest>

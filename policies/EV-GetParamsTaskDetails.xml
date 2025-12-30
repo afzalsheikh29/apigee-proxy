@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables continueOnError="false" enabled="true" name="EV-GetParamsTaskDetails">
+  <DisplayName>EV-GetParamsTaskDetails</DisplayName>
+  <URIPath>
+    <Pattern ignoreCase="true">/tasks/{taskId}/{pathSuffix}</Pattern>
+  </URIPath>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <Source clearPayload="false">request</Source>
+</ExtractVariables>

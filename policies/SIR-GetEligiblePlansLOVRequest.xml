@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest continueOnError="false" enabled="true" name="SIR-GetEligiblePlansLOVRequest">
+  <DisplayName>SIR-GetEligiblePlansLOVRequest</DisplayName>
+  <ProjectId ref="propertyset.config.project_id"/>
+  <IntegrationRegion ref="propertyset.config.integration_region"/>
+  <IntegrationName>hcm-workers-integration</IntegrationName>
+  <ApiTrigger>api_trigger/hcm-workers-integration_eiligible_plans</ApiTrigger>
+  <Parameters>
+    <Parameter name="filterQuery" type="string" ref="request.queryparam.q"/>
+  </Parameters>
+</SetIntegrationRequest>

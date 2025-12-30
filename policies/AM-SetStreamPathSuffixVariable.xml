@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="AM-SetStreamPathSuffixVariable">
+  <DisplayName>AM-SetStreamPathSuffixVariable</DisplayName>
+  <Properties/>
+  <AssignVariable>
+    <Name>pathSuffix</Name>
+    <Value>attachments/Employeeletterrequest.pdf/stream</Value>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>conditional.flow.name</Name>
+    <Value>streamPdf</Value>
+  </AssignVariable>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TargetEndpoint name="oracle-fusion">
+  <Description/>
+  <FaultRules/>
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>KVM-Fetch-Credentials</Name>
+      </Step>
+      <Step>
+        <Name>BA-Encode-Credentials</Name>
+      </Step>
+      <Step>
+        <Name>JS-SetTargetPath</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response/>
+  </PostFlow>
+  <Flows/>
+  <HTTPTargetConnection>
+    <LoadBalancer>
+      <Server name="oracle-hcm"/>
+    </LoadBalancer>
+    <Path>{targetBasePath}</Path>
+  </HTTPTargetConnection>
+</TargetEndpoint>
